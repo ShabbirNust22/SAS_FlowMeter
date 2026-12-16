@@ -1,0 +1,48 @@
+{
+  "serial": {
+    "port": "AUTO",
+    "baudrate": 9600,
+    "parity": "N",
+    "stopbits": 1,
+    "bytesize": 8,
+    "timeout": 5.0,
+    "slave_id": 1,
+    "poll_interval_s": 2.0
+  },
+  "autodetect": {
+    "baudrates": [9600, 19200, 4800, 38400, 2400, 115200],
+    "parities": ["N", "E", "O"],
+    "slave_ids": [1, 2, 3, 247],
+    "probe_register": "flow_m3h"
+  },
+  "meter": {
+    "tag": "FT-201",
+    "model": "WFD-DN80",
+    "q_min_m3h": 5.0,
+    "q_max_m3h": 90.0,
+    "high_alarm_m3h": 81.0
+  },
+  "pipe_diameter_mm": 80,
+  "branding": {
+    "company": "S.A.S. Engineering",
+    "tagline": "50+ years of service excellence",
+    "primary": "#0f7c8a",
+    "navy": "#12263a",
+    "accent": "#294c98"
+  },
+  "shifts": [
+    {"name": "Office hours", "start": 8, "end": 17},
+    {"name": "Evening shift", "start": 18, "end": 23}
+  ],
+  "_registers_note": "From ModWeb: function 03, decimal, base 0. flow rate at 4113, velocity at 4115. Data type, word order and scale are NOT yet verified against the meter display: use the Decoder finder (Tools tab) while water is flowing, then correct word_order / scale here. Totalizer, current and status addresses are not known yet; add them here when found (names: totalizer_m3, current_mA, status_word).",
+  "registers": {
+    "flow_m3h": {"address": 4113, "type": "float32", "function": 3, "word_order": "little", "scale": 3.6, "unit": "m3/h"},
+    "velocity_ms": {"address": 4115, "type": "float32", "function": 3, "word_order": "big", "scale": 1.0, "unit": "m/s"}
+  },
+  "status_bits": {
+    "0": "Empty pipe",
+    "1": "Flow above range",
+    "2": "Excitation fault",
+    "3": "Reverse flow"
+  }
+}
